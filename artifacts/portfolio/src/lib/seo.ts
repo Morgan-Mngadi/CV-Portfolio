@@ -1,3 +1,5 @@
+import { credential } from "@/data/credential";
+import { aboutFaqs, expertiseFaqs } from "@/data/faqs";
 import { ARTICLES, articleParagraphText, type Article } from "@/data/articles";
 
 export const SITE_URL = "https://morgan-mngadi-portfolio.online";
@@ -35,7 +37,19 @@ export const personSchema = {
   email: "mailto:morganmngadi@gmail.com",
   image: PERSON_IMAGE,
   sameAs: ["https://www.linkedin.com/in/morgan-mngadi/"],
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: credential.name,
+    credentialCategory: credential.category,
+    identifier: credential.id,
+    creator: { "@type": "Organization", name: credential.issuer },
+    datePublished: credential.issued,
+    expires: credential.expires,
+  },
   knowsAbout: [
+    "Organic Search Growth",
+    "Marketing Analytics",
+    "Marketing Engineering",
     "Technical SEO",
     "Organic Search",
     "AI Search Visibility",
@@ -282,11 +296,11 @@ const blogItemListSchema = {
   })),
 };
 
-const faqSchema = (article: Article) => ({
+const faqSchema = (path: string, faqs: {question: string; answer: string}[]) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": `${absoluteUrl(`/blog/${article.slug}`)}#faq`,
-  mainEntity: article.faqs.map((faq) => ({
+  "@id": `${absoluteUrl(path)}#faq`,
+  mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.question,
     acceptedAnswer: {
@@ -308,7 +322,7 @@ export const seoByPath: Record<string, SeoConfig> = {
   "/": {
     title: "SEO Specialist | Morgan Mngadi",
     description:
-      "Portfolio of Morgan Mngadi, an SEO specialist focused on organic search growth for product and service-led businesses.",
+      "Morgan Mngadi is an SEO Specialist combining organic search growth, marketing analytics and marketing engineering to measure and improve business outcomes.",
     path: "/",
     type: "profile",
     pageType: "ProfilePage",
@@ -316,64 +330,22 @@ export const seoByPath: Record<string, SeoConfig> = {
     schema: [personSchema, websiteSchema],
   },
   "/about": {
-    title: "About Morgan Mngadi | Technical SEO and Organic Search",
+    title: "About Morgan Mngadi | SEO Specialist & Marketing Engineering",
     description:
-      "Learn about Morgan Mngadi's SEO experience across technical SEO, search strategy, analytics, structured data, and agency implementation.",
+      "Explore how Morgan combines technical SEO, organic search growth strategy, marketing analytics and marketing engineering across agency and product work.",
     path: "/about",
     type: "profile",
     pageType: "ProfilePage",
     mainEntityId: `${SITE_URL}/#person`,
     schema: [
       personSchema,
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/about#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "How much SEO experience does Morgan Mngadi have?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "Morgan has 3.5+ years of SEO experience across agency environments, with work spanning technical audits, on-page optimisation, structured data, CMS implementation, analytics, and organic performance reporting.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What areas of SEO does Morgan Mngadi focus on?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "Morgan focuses on technical SEO, organic growth strategy, analytics, GTM, GA4, structured data, CMS implementation, reporting, and product-led search systems.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What is CommuteZA?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "CommuteZA is a digital product Morgan is building to explore SEO architecture, metadata systems, structured data, redirect logic, local search behaviour, and analytics.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What makes Morgan's background useful to teams and collaborators?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "Agency work has exposed Morgan to multiple industries, CMS platforms, stakeholder needs, and implementation constraints across audits, reporting, content recommendations, developer collaboration, and measurable business impact.",
-            },
-          },
-        ],
-      },
+      faqSchema("/about", aboutFaqs),
     ],
   },
   "/areas-of-expertise": {
-    title: "Areas of Expertise | SEO, Analytics, GTM and Organic Growth",
+    title: "SEO, Marketing Analytics & Marketing Engineering | Morgan Mngadi",
     description:
-      "Explore Morgan Mngadi's areas of expertise across technical SEO, analytics, GTM, GA4, organic growth, AI visibility, reporting, and CommuteZA.",
+      "Explore organic search growth, technical SEO, marketing analytics and marketing engineering through GA4, GTM, AI workflows and product development.",
     path: "/areas-of-expertise",
     type: "website",
     pageType: "CollectionPage",
@@ -389,7 +361,9 @@ export const seoByPath: Record<string, SeoConfig> = {
           "Technical SEO",
           "Google Analytics 4",
           "Google Tag Manager",
-          "Organic Growth",
+          "Organic Search Growth",
+          "Marketing Analytics",
+          "Marketing Engineering",
           "AI Search Visibility",
           "CommuteZA",
           "Digital Products",
@@ -398,54 +372,12 @@ export const seoByPath: Record<string, SeoConfig> = {
           "@id": `${SITE_URL}/#person`,
         },
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/areas-of-expertise#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Why frame this as areas of expertise?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "The page maps how Morgan thinks and works across SEO, analytics, technical implementation, reporting, and product-led growth.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How does analytics connect to SEO?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "Analytics connects search visibility to what users do afterwards. GA4, GTM, Search Console, and Looker Studio help translate impressions and clicks into engagement, leads, purchases, and business context.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What does CommuteZA show about Morgan's work?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "CommuteZA shows how Morgan approaches search architecture when he can own the full system: URLs, metadata, rendering, schema, redirect logic, reporting, and product decisions.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Can people contact Morgan about collaborations or thoughtful conversations?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text:
-                "Yes. The contact links are open for networking, collaborations, industry discussions, product conversations, and thoughtful conversations.",
-            },
-          },
-        ],
-      },
+      faqSchema("/areas-of-expertise", expertiseFaqs),
     ],
   },
   "/projects": {
     title: "Case Studies | Morgan Mngadi",
-    description: "Explore Morgan Mngadi's case studies across technical SEO, digital products, reporting automation and business intelligence.",
+    description: "Explore Morgan Mngadi's case studies across organic search growth, technical SEO, marketing analytics, digital products and AI-assisted marketing engineering.",
     path: "/projects",
     pageType: "CollectionPage",
     mainEntityId: `${SITE_URL}/projects#case-studies`,
@@ -556,8 +488,8 @@ export const seoByPath: Record<string, SeoConfig> = {
     ],
   },
   "/projects/seo-optimization-agent": {
-    title: "AI-Powered SEO Optimization Agent | Morgan Mngadi",
-    description: "A pilot Microsoft Copilot agent designed to help SEO specialists turn article briefs into consistent, editable Word optimization deliverables.",
+    title: "AI-Powered SEO Optimisation Agent | Morgan Mngadi",
+    description: "A marketing engineering case study on a pilot Microsoft Copilot agent that helps SEO specialists turn article briefs into editable Word documents.",
     path: "/projects/seo-optimization-agent",
     type: "article",
     mainEntityId: `${SITE_URL}/projects/seo-optimization-agent#case-study`,
@@ -644,7 +576,7 @@ for (const article of ARTICLES) {
     schema: [
       personSchema,
       articleSchema(article),
-      faqSchema(article),
+      faqSchema(`/blog/${article.slug}`, article.faqs),
       ...(articleVideoSchema(article) ? [articleVideoSchema(article)!] : []),
     ],
   };

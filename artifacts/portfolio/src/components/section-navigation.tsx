@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
 import { useLocation } from "wouter";
 
 type PageSection = {
@@ -12,31 +11,45 @@ function getSectionLabel(section: HTMLElement, index: number) {
   if (explicitLabel) return explicitLabel;
 
   const labelledBy = section.getAttribute("aria-labelledby");
-  const labelledElement = labelledBy ? document.getElementById(labelledBy) : null;
-  const headings = Array.from(section.querySelectorAll<HTMLElement>("h1, h2, h3"));
-  const numberedHeading = headings.find((heading) => /^\s*\d{2}\s*\//.test(heading.textContent ?? ""));
+  const labelledElement = labelledBy
+    ? document.getElementById(labelledBy)
+    : null;
+  const headings = Array.from(
+    section.querySelectorAll<HTMLElement>("h1, h2, h3"),
+  );
+  const numberedHeading = headings.find((heading) =>
+    /^\s*\d{2}\s*\//.test(heading.textContent ?? ""),
+  );
   const heading = labelledElement ?? numberedHeading ?? headings[0];
 
-  return heading?.textContent?.replace(/\s+/g, " ").trim() || `Section ${index + 1}`;
+  return (
+    heading?.textContent?.replace(/\s+/g, " ").trim() || `Section ${index + 1}`
+  );
 }
 
 function findPageSections(): PageSection[] {
-  const candidates = Array.from(document.querySelectorAll<HTMLElement>("section"));
+  const candidates = Array.from(
+    document.querySelectorAll<HTMLElement>("section"),
+  );
   const topLevelSections = candidates.filter(
     (section) =>
       !section.parentElement?.closest("section") &&
       section.offsetHeight > 80 &&
-      Boolean(section.dataset.sectionLabel || section.querySelector("h1, h2, h3")),
+      Boolean(
+        section.dataset.sectionLabel || section.querySelector("h1, h2, h3"),
+      ),
   );
 
   return topLevelSections.map((element, index) => ({
     element,
-    label: getSectionLabel(element, index),
+    label: getSectionLabel(element, index).replace(/^\d{2}\s*\/\s*/, ""),
   }));
 }
 
 export function SectionNavigation() {
   const [location] = useLocation();
+  const hasContents =
+    location.startsWith("/projects/") || location.startsWith("/blog/");
   const [sections, setSections] = useState<PageSection[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -55,9 +68,10 @@ export function SectionNavigation() {
   }, [sections]);
 
   useEffect(() => {
+    if (hasContents) return;
     const frame = requestAnimationFrame(() => setSections(findPageSections()));
     return () => cancelAnimationFrame(frame);
-  }, [location]);
+  }, [location, hasContents]);
 
   useEffect(() => {
     updateActiveSection();
@@ -70,66 +84,54 @@ export function SectionNavigation() {
     };
   }, [updateActiveSection]);
 
-  if (sections.length < 3) return null;
+  if (hasContents || sections.length < 3) return null;
 
   const goToSection = (index: number) => {
     const section = sections[index]?.element;
     if (!section) return;
 
     const top = section.getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   };
 
   return (
     <nav
       aria-label="Page sections"
-      className="fixed right-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full border border-border bg-background/85 px-2 py-3 shadow-lg backdrop-blur-md xl:flex"
+      className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 xl:block [@media(max-height:480px)]:!hidden"
     >
-      <div
-        aria-live="polite"
-        className="pointer-events-none absolute right-full top-1/2 mr-2 w-max max-w-56 -translate-y-1/2 border border-border bg-background/90 px-3 py-2 text-right text-sm font-medium leading-snug text-foreground shadow-lg backdrop-blur-md"
-      >
-        {sections[activeIndex]?.label}
-      </div>
-
-      <button
-        type="button"
-        aria-label="Go to previous section"
-        disabled={activeIndex === 0}
-        onClick={() => goToSection(activeIndex - 1)}
-        className="grid size-7 place-items-center rounded-full text-primary transition-colors hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-25"
-      >
-        <ChevronUp className="size-5" aria-hidden="true" />
-      </button>
-
-      <ol className="flex flex-col items-center gap-2" aria-label="Section position">
-        {sections.map((section, index) => (
-          <li key={`${section.label}-${index}`} className="flex">
+      <ol>
+        {sections.map(({ label }, index) => (
+          <li key={label + index}>
             <button
               type="button"
-              aria-label={`Go to ${section.label}`}
+              aria-label={label}
               aria-current={index === activeIndex ? "location" : undefined}
-              title={section.label}
               onClick={() => goToSection(index)}
-              className={`size-2.5 rounded-full border transition-all duration-200 hover:scale-125 hover:border-primary ${
-                index === activeIndex
-                  ? "scale-110 border-primary bg-primary"
-                  : "border-muted-foreground/50 bg-muted-foreground/45"
-              }`}
-            />
+              className="group relative grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <span
+                aria-hidden="true"
+                className={
+                  index === activeIndex
+                    ? "size-2 rounded-full bg-primary"
+                    : "size-1.5 rounded-full bg-muted-foreground/60 transition-colors group-hover:bg-primary group-focus-visible:bg-primary"
+                }
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute right-full mr-1 w-max max-w-48 truncate rounded bg-card px-2 py-1 text-xs text-foreground shadow-sm group-hover:visible group-focus-visible:visible"
+              >
+                {label}
+              </span>
+            </button>
           </li>
         ))}
       </ol>
-
-      <button
-        type="button"
-        aria-label="Go to next section"
-        disabled={activeIndex === sections.length - 1}
-        onClick={() => goToSection(activeIndex + 1)}
-        className="grid size-7 place-items-center rounded-full text-primary transition-colors hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-25"
-      >
-        <ChevronDown className="size-5" aria-hidden="true" />
-      </button>
     </nav>
   );
 }

@@ -1,3 +1,5 @@
+import { expertiseFaqs as FAQS } from "@/data/faqs";
+import { VerifyCredential } from "@/components/credential";
 import { motion } from "framer-motion";
 import { CalendarDays, CheckCircle2, Mail } from "lucide-react";
 import { Seo } from "@/components/seo";
@@ -16,10 +18,11 @@ const stagger = {
 
 const EXPERTISE_AREAS = [
   {
-    title: "Organic Growth Strategy",
+    id: "organic-search-growth",
+    title: "Organic Search Growth Strategy",
     fit: "Search strategy connected to business impact, content systems, and measurable organic outcomes.",
     body:
-      "My approach to organic growth combines intent mapping, technical foundations, SERP analysis, AI visibility, and content architecture. The aim is to make search activity easier to prioritise, execute, and measure.",
+      "My approach to organic search growth combines intent mapping, technical foundations, SERP analysis, AI visibility, and content architecture. The aim is to make search activity easier to prioritise, execute, and measure.",
     focus: ["Search intent", "Content architecture", "AI visibility", "Organic ROI"],
     includes: [
       "Keyword and intent mapping aligned to business questions",
@@ -29,6 +32,7 @@ const EXPERTISE_AREAS = [
     ],
   },
   {
+    id: "technical-seo",
     title: "Technical SEO Implementation",
     fit: "Hands-on technical SEO across crawlability, metadata, structured data, CMS workflows, and QA.",
     body:
@@ -42,6 +46,7 @@ const EXPERTISE_AREAS = [
     ],
   },
   {
+    id: "authority",
     title: "Backlink and Authority Building",
     fit: "Sustainable authority building that avoids manipulative link schemes and low-quality backlink practices.",
     body:
@@ -56,7 +61,8 @@ const EXPERTISE_AREAS = [
     ],
   },
   {
-    title: "Analytics, GTM, and GA4",
+    id: "marketing-analytics",
+    title: "Marketing Analytics, GTM and GA4",
     fit: "Measurement systems that explain how organic visibility becomes engagement, leads, purchases, and decisions.",
     body:
       "Analytics is part of the SEO system. I use GA4, GTM, Search Console, and Looker Studio to connect events, key actions, page performance, and business questions into clearer reporting.",
@@ -69,6 +75,7 @@ const EXPERTISE_AREAS = [
     ],
   },
   {
+    id: "digital-products",
     title: "Digital Products and CommuteZA",
     fit: "Product thinking applied to search architecture, local information systems, and measurement.",
     body:
@@ -81,28 +88,20 @@ const EXPERTISE_AREAS = [
       "GA4, GTM, Search Console, and AI visibility review",
     ],
   },
-];
-
-const FAQS = [
   {
-    question: "Why frame this as areas of expertise?",
-    answer:
-      "This page is designed as a professional map of how I think and work across SEO, analytics, technical implementation, reporting, and product-led growth.",
-  },
-  {
-    question: "How does analytics connect to SEO?",
-    answer:
-      "Analytics connects search visibility to what users do afterwards. GA4, GTM, Search Console, and Looker Studio help translate impressions and clicks into engagement, leads, purchases, and business context.",
-  },
-  {
-    question: "What does CommuteZA show about your work?",
-    answer:
-      "CommuteZA shows how I approach search architecture when I can own the full system: URLs, metadata, rendering, schema, redirect logic, reporting, and product decisions.",
-  },
-  {
-    question: "Can people contact you about collaborations or conversations?",
-    answer:
-      "Yes. The contact links are open for networking, collaborations, industry discussions, product conversations, and relevant conversations.",
+    id: "marketing-engineering",
+    title: "Marketing Engineering",
+    fit: "AI and automation for everyday marketing tasks.",
+    body: "I build AI agents and automate reporting so specialists can spend more time reviewing results and making decisions.",
+    focus: ["Systems Thinking", "Marketing Automation", "AI Agents", "Workflow Design", "Marketing Operations", "Human-in-the-Loop AI"],
+    includes: [
+      "Prioritise marketing problems",
+      "Map repeatable workflows",
+      "Write AI agent instructions",
+      "Automate reporting",
+      "Validate outputs with specialists",
+      "Measure and refine workflows",
+    ],
   },
 ];
 
@@ -128,10 +127,10 @@ export default function AreasOfExpertise() {
             Areas of Expertise
           </motion.div>
           <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl font-medium tracking-tight leading-[0.95] mb-8 max-w-4xl">
-            SEO, analytics, technical implementation, and product-led organic growth.
+            Organic Search Growth, Marketing Analytics and Marketing Engineering
           </motion.h1>
           <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            A closer look at the disciplines that shape my portfolio: Technical SEO, GA4, GTM, organic reporting, AI visibility, digital products, and CommuteZA.
+            As an SEO Specialist, I combine search strategy with technical implementation, GA4 and GTM measurement, AI-assisted workflows and product-led growth through CommuteZA.
           </motion.p>
           <motion.div variants={fadeUp} className="mt-8 flex flex-col sm:flex-row gap-3">
             <a
@@ -165,7 +164,7 @@ export default function AreasOfExpertise() {
           </motion.h2>
           <div className="grid grid-cols-1 gap-px bg-border border border-border">
             {EXPERTISE_AREAS.map((service) => (
-              <motion.article key={service.title} variants={fadeUp} className="bg-card p-6 md:p-8 grid grid-cols-1 lg:grid-cols-[0.7fr_1fr] gap-8">
+              <motion.article id={service.id} key={service.title} variants={fadeUp} className="scroll-mt-24 bg-card p-6 md:p-8 grid grid-cols-1 lg:grid-cols-[0.7fr_1fr] gap-8">
                 <div>
                   <h2 className="text-2xl font-medium mb-3">{service.title}</h2>
                   <p className="font-mono text-xs uppercase tracking-widest text-primary leading-relaxed">{service.fit}</p>
@@ -187,6 +186,9 @@ export default function AreasOfExpertise() {
                       </li>
                     ))}
                   </ul>
+                  {service.id === "marketing-engineering" && (
+                    <p className="mt-5 text-sm">Certified by Profound University · <VerifyCredential /></p>
+                  )}
                 </div>
               </motion.article>
             ))}
@@ -210,7 +212,7 @@ export default function AreasOfExpertise() {
                 Start a Conversation Around Search and Growth.
               </motion.h2>
               <motion.p variants={fadeUp} className="text-muted-foreground max-w-2xl">
-                Reach out for networking, collaborations, industry discussions, product conversations, or thoughtful conversations connected to SEO, analytics, and organic growth.
+                Reach out for networking, collaborations, industry discussions, product conversations, or thoughtful conversations connected to SEO, analytics, and organic search growth.
               </motion.p>
             </div>
             <motion.div variants={stagger} className="flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -238,7 +240,7 @@ export default function AreasOfExpertise() {
           </div>
         </motion.section>
 
-        <motion.section
+        <motion.section id="faq"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
@@ -250,6 +252,7 @@ export default function AreasOfExpertise() {
               03 / FAQ
             </motion.h2>
             <motion.div variants={stagger} className="flex flex-col divide-y divide-border border border-border">
+              <motion.p variants={fadeUp} className="bg-card p-6 text-muted-foreground">How SEO, marketing analytics and marketing engineering work together in practice.</motion.p>
               {FAQS.map((faq) => (
                 <motion.section key={faq.question} variants={fadeUp} className="bg-card p-6">
                   <h3 className="font-medium mb-3">{faq.question}</h3>

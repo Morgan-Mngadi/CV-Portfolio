@@ -1052,7 +1052,7 @@ function ArticleAuthorCard({ headingId }: { headingId: string }) {
         </div>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-        Writing about technical SEO, analytics, AI visibility, organic growth, and product-led search systems.
+        Writing about technical SEO, analytics, AI visibility, organic search growth, and product-led search systems.
       </p>
       <div className="group relative mt-5 w-fit">
         <a
@@ -1171,6 +1171,17 @@ function ArticleFeedback({ slug, title }: { slug: string; title: string }) {
   );
 }
 
+const articleExamples: Record<string, { href: string; label: string }> = {
+  "how-much-revenue-did-organic-search-contribute": { href: "/projects/reporting-automation", label: "How I standardised recurring performance reports" },
+  "can-ai-recommend-you-for-a-job-portfolio-indexation": { href: "/projects/commuteza", label: "How I designed crawlable transport pages for CommuteZA" },
+  "site-impression-vs-url-impression-looker-studio": { href: "/projects/reporting-automation", label: "How I made reporting consistent across dashboards" },
+  "looker-studio-dashboards-for-reporting": { href: "/projects/reporting-automation", label: "Reducing recurring preparation time with Looker Studio" },
+  "how-to-create-gtm-tags-for-leads": { href: "/projects/commuteza", label: "Planning measurement for a transport product" },
+  "ai-is-reshaping-search-reporting": { href: "/projects/seo-optimization-agent", label: "How specialist review works in my AI-assisted SEO pilot" },
+  "seo-metrics-that-businesses-care-about": { href: "/projects/seasonal-seo-strategy", label: "Measuring the impact of seasonal search demand" },
+  "google-business-profile-bing-places-2026": { href: "/projects/commuteza", label: "Designing for local search intent on CommuteZA" },
+};
+
 export default function BlogArticle() {
   const [, params] = useRoute("/blog/:slug");
   const article = params?.slug ? getArticle(params.slug) : undefined;
@@ -1180,7 +1191,8 @@ export default function BlogArticle() {
     return <NotFound />;
   }
 
-  const moreArticles = ARTICLES.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const example = articleExamples[article.slug];
+  const moreArticles = ARTICLES.filter((item) => !item.archived && item.slug !== article.slug).slice(0, 3);
   const ctaCopy = ARTICLE_SLUG_CTA_COPY[article.slug] ?? ARTICLE_CTA_COPY[article.category] ?? {
     title: "Want to apply these ideas to your search strategy?",
     description: "Let’s talk about how this approach could support your website, content, analytics, or digital product.",
@@ -1505,6 +1517,9 @@ export default function BlogArticle() {
                 </div>
               </motion.section>
 
+              {example && <p className="my-6 border-l-2 border-primary pl-4 text-sm">
+                Case study · <a className="text-primary underline underline-offset-4" href={example.href}>{example.label}</a>
+              </p>}
               <ArticleFeedback slug={article.slug} title={article.title} />
 
               {moreArticles.length > 0 && (

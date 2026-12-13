@@ -1,3 +1,4 @@
+import { RelatedWork } from "@/components/related-work";
 import { motion } from "framer-motion";
 import { CirclePause, ExternalLink } from "lucide-react";
 import { Seo } from "@/components/seo";
@@ -275,9 +276,10 @@ export default function CommuteZA() {
               <motion.a variants={fadeUp} href="https://commuteza.co.za/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
                 Explore CommuteZA <ExternalLink className="w-4 h-4" />
               </motion.a>
-            </CaseStudySection>
+            <p>Research into commuter demand shaped my <a className="text-primary underline underline-offset-4" href="/areas-of-expertise#organic-search-growth">organic search growth strategy</a>. I combined <a className="text-primary underline underline-offset-4" href="/areas-of-expertise#marketing-engineering">marketing engineering</a> for AI-assisted development with <a className="text-primary underline underline-offset-4" href="/areas-of-expertise#marketing-analytics">marketing analytics</a> to plan how to measure product use.</p></CaseStudySection>
           </div>
         </div>
+      <RelatedWork section="commuteza" />
       </main>
       <SiteFooter />
     </div>

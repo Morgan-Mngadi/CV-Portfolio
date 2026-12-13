@@ -2743,7 +2743,10 @@ const ARTICLE_INPUTS: ArticleInput[] = [
         paragraphs: [
           "Social media is not traditional link building, and most social links are not treated like editorial backlinks. But social media still matters for off-page SEO because it can create awareness, demand, distribution, trust, and content discovery.",
           "A useful post can lead to branded searches. A strong opinion can lead to a journalist quote. A practical thread can lead to newsletter mentions. A case study can lead to podcast invites, partner conversations, or links from people who discovered the work socially first.",
-          "Social content can also support wider search visibility because platform posts, videos, discussions, and profiles can appear in SERPs and contribute to the broader entity signals that AI Overviews and LLM-powered discovery systems may use to understand a brand, person, or topic.",
+          {
+            text: "Social content can also support wider search visibility because platform posts, videos, discussions, and profiles can appear in SERPs and contribute to the broader entity signals that AI Overviews and LLM-powered discovery systems may use to understand a brand, person, or topic.",
+            links: [{ text: "Social content can also support wider search visibility", href: "/blog/social-media-seo-ai-era" }],
+          },
           "The mistake is measuring social only by whether the link passes SEO value. The stronger question is whether social activity helps the right people find, trust, share, reference, and search for the brand.",
         ],
         bullets: [
@@ -3366,7 +3369,10 @@ const ARTICLE_INPUTS: ArticleInput[] = [
         id: "what-ai-visibility-adds",
         heading: "What AI visibility adds",
         paragraphs: [
-          "AI visibility is not a replacement for SEO. It is another layer of evidence that your content is understood, trusted, and useful enough to be surfaced in generated answers.",
+          {
+            text: "AI visibility is not a replacement for SEO. It is another layer of evidence that your content is understood, trusted, and useful enough to be surfaced in generated answers.",
+            links: [{ text: "AI visibility is not a replacement for SEO", href: "/blog/geo-is-not-a-replacement-for-seo" }],
+          },
           "The practical work remains familiar: clear information architecture, crawlable pages, accurate entities, strong topical coverage, useful content, and consistent brand signals across the web.",
         ],
         bullets: [

@@ -1,8 +1,10 @@
+import { Certifications } from "@/components/certifications";
+import { credential } from "@/data/credential";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowUpRight, Mail, Award, TrendingUp, Zap, Globe, BarChart3, Send } from "lucide-react";
+import { ArrowUpRight, Mail, TrendingUp, Zap, Globe, BarChart3, Send } from "lucide-react";
 import { Link } from "wouter";
 import logoSrc from "@assets/5259D053-7FB7-4BC6-92C7-D625ADDC9985_1779213029285.png";
 import { Seo } from "@/components/seo";
@@ -19,6 +21,7 @@ import {
   SiWebflow,
   SiUmbraco,
   SiOpenai,
+  SiReplit,
 } from "react-icons/si";
 
 const fadeUp: Variants = {
@@ -42,6 +45,7 @@ const DAILY_TOOLS = [
   { name: "Bing Webmaster Tools", icon: null },
   { name: "Keyword Planner", icon: null },
   { name: "Google Trends", icon: null },
+  { name: "Glimpse", icon: null },
   { name: "Working knowledge of Ahrefs", icon: null },
 ];
 
@@ -58,6 +62,8 @@ const AI_TOOLS = [
   { name: "Gemini", icon: null },
   { name: "Copilot", icon: null },
   { name: "Perplexity AI", icon: null },
+  { name: "Replit", icon: <SiReplit /> },
+  { name: "Codex", icon: <SiOpenai /> },
 ];
 
 const LOCAL_SEO = [
@@ -69,7 +75,7 @@ const PILLARS = [
   {
     number: "01",
     icon: <TrendingUp className="w-5 h-5" />,
-    title: "Organic Growth Strategy",
+    title: "Organic Search Growth Strategy",
     desc: "Intent mapping, content systems, YouTube integration, SERP optimisation, AI Overview structuring.",
   },
   {
@@ -90,6 +96,12 @@ const PILLARS = [
     title: "Analytics & Revenue Attribution",
     desc: "GA4 custom events, GTM configuration, organic conversion tracking, eCommerce revenue reporting.",
   },
+  {
+    number: "05",
+    icon: <Zap className="w-5 h-5" />,
+    title: "Marketing Engineering & Automation",
+    desc: "Systems thinking, AI-powered agents, workflow automation, process optimisation and scalable marketing infrastructure.",
+  },
 ];
 
 const CLIENT_LOGOS = [
@@ -107,64 +119,26 @@ const CLIENT_LOGOS = [
   { name: "SPAR2U", src: "/client-logos/spar2u.png" },
 ];
 
-const SEARCH_FOCUS_AREAS = [
-  "SEO strategy",
-  "Technical optimisation",
-  "Analytics & reporting",
-  "AI search visibility",
-  "Content performance",
-  "Product/Service-led search",
-];
-
 const LATEST_ARTICLES = ARTICLES.filter((article) => !article.archived).slice(0, 3);
 
-const WORK_WITH_ME = [
+const FEATURED_EXPERTISE = [
   {
-    title: "Organic Growth Systems",
-    description:
-      "Search strategy shaped around intent, technical foundations, content architecture, and measurable business outcomes.",
-    bestFor: "Strategy, search demand, business impact",
+    title: "Organic Search Growth",
+    description: "I use search demand, technical SEO and content strategy to help people find relevant pages and take the next step.",
+    bestFor: "Search intent, technical SEO, content strategy",
+    href: "/areas-of-expertise#organic-search-growth",
   },
   {
-    title: "Technical SEO & Implementation",
-    description:
-      "Hands-on technical SEO across metadata, schema, redirects, indexation, CMS workflows, rendering, and QA.",
-    bestFor: "Crawlability, structured data, technical change",
-  },
-  {
-    title: "Backlink & Authority Building",
-    description:
-      "Sustainable authority building through valuable content, technical excellence, link-worthy assets, PR support, local citations, and strong internal linking.",
-    bestFor: "Authority, citations, ethical link strategy",
-  },
-  {
-    title: "Analytics, GTM & GA4",
-    description:
-      "Measurement systems that connect organic visibility to events, leads, revenue, dashboards, and decision-making.",
+    title: "Marketing Analytics",
+    description: "I use GA4 and GTM to track form submissions, email clicks and bookings, then connect those actions to search performance.",
     bestFor: "GA4, GTM, Looker Studio, attribution",
-  },
-];
-
-const PRODUCT_SYSTEMS = [
-  {
-    label: "Product",
-    title: "CommuteZA",
-    detail: "A South African commuter routing product used to test search architecture, structured data, redirects, and measurement from the ground up.",
+    href: "/areas-of-expertise#marketing-analytics",
   },
   {
-    label: "Measurement",
-    title: "Lead Tracking Systems",
-    detail: "GTM and GA4 setups for form submissions, email clicks, booking actions, and page-level lead reporting.",
-  },
-  {
-    label: "Search",
-    title: "AI Visibility & Technical SEO",
-    detail: "Experiments around AI Overviews, structured content, entity clarity, indexation, and search performance reporting.",
-  },
-  {
-    label: "Reporting",
-    title: "Organic Performance Dashboards",
-    detail: "Search Console, GA4, GTM, and Looker Studio views designed to explain what changed, why it changed, and what to do next.",
+    title: "Marketing Engineering",
+    description: "I build reusable AI agents and automate repetitive marketing tasks while keeping specialists responsible for quality.",
+    bestFor: "AI agents, systems thinking, automation, marketing operations",
+    href: "/areas-of-expertise#marketing-engineering",
   },
 ];
 
@@ -175,7 +149,7 @@ const FEATURED_CASE_STUDIES = [
     title: "CommuteZA",
     description:
       "A South African commuter routing product built as a working laboratory for search architecture, structured data, redirects, rendering behaviour, and measurement.",
-    outcome: "A live product for testing search and product decisions in the real world.",
+    outcome: "I used route searches to shape the site structure and decide what to measure.",
     tags: ["Headless CMS", "Structured Data", "Technical SEO"],
     href: "/projects/commuteza",
   },
@@ -194,8 +168,8 @@ const FEATURED_CASE_STUDIES = [
     type: "AI + optimisation",
     title: "SEO Optimisation Agent",
     description:
-      "An agent-led workflow for turning SEO analysis into practical optimisation opportunities, prioritised recommendations, and useful next actions.",
-    outcome: "A more scalable bridge between marketing questions, data, and implementation.",
+      "A Microsoft Copilot pilot that turns article briefs into editable SEO optimisation documents for specialist review.",
+    outcome: "The pilot tests whether specialists can share a consistent workflow while retaining final editorial responsibility.",
     tags: ["AI Agents", "SEO Analysis", "Automation"],
     href: "/projects/seo-optimization-agent",
   },
@@ -373,47 +347,50 @@ export default function Home() {
           </motion.div>
         </motion.section>
 
-        {/* ─── SEARCH FOCUS ─── */}
+        {/* AREAS OF EXPERTISE */}
         <motion.section
+          id="areas-of-expertise"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
           variants={stagger}
-          className="border-b border-border py-8"
+          className="border-b border-border py-16"
         >
-          <motion.div variants={stagger} className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border md:grid-cols-3 lg:grid-cols-6">
-            {SEARCH_FOCUS_AREAS.map((area) => (
-              <motion.div key={area} variants={fadeUp} className="bg-card px-4 py-4">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground leading-relaxed">{area}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
+            <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
+              01 / About & Expertise
+            </motion.h2>
+            <div>
+              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-4 max-w-2xl">
+                I specialise in organic search growth, combining search strategy, marketing analytics and marketing engineering to build scalable systems that drive measurable business outcomes.
+              </motion.h2>
+            </div>
+          </div>
+
+          <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
+            {FEATURED_EXPERTISE.map((item) => (
+              <motion.div key={item.title} variants={fadeUp} className="flex h-full flex-col bg-card p-6 lg:p-8">
+                <h3 className="text-lg font-medium mb-4"><a className="underline underline-offset-4 hover:text-primary" href={item.href}>{item.title}</a></h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                <div className="mt-auto pt-6 font-mono text-xs uppercase tracking-widest text-primary">{item.bestFor}</div>
               </motion.div>
             ))}
           </motion.div>
-        </motion.section>
 
-        {/* ─── ABOUT ─── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="border-b border-border py-16 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16"
-        >
-          <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-            01 / About
-          </motion.h2>
-          <div>
-            <motion.p variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-6 max-w-3xl">
-              Technical SEO and analytics specialist building search systems that connect visibility, product thinking, and measurable business impact.
-            </motion.p>
-            <motion.p variants={fadeUp} className="text-muted-foreground leading-relaxed max-w-2xl mb-6">
-              My work sits across technical SEO, GA4, GTM, organic growth strategy, reporting, and digital product experimentation. CommuteZA is the clearest example: a self-built product used to test SEO architecture, structured data, redirect logic, and measurement systems in a controlled environment.
-            </motion.p>
-            <motion.div variants={fadeUp}>
-              <Link href="/about" className="inline-flex items-center gap-2 font-mono text-xs text-primary hover:underline uppercase tracking-widest">
-                View Profile <ArrowUpRight className="w-3 h-3" />
-              </Link>
-            </motion.div>
-          </div>
+          <motion.div variants={fadeUp} className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Link
+              href="/about"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-border text-sm font-mono text-muted-foreground hover:border-primary hover:text-primary transition-colors"
+            >
+              View Profile <ArrowUpRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/areas-of-expertise"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-border text-sm font-mono text-muted-foreground hover:border-primary hover:text-primary transition-colors"
+            >
+              Explore Areas of Expertise <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
         </motion.section>
 
         {/* ─── IMPACT METRICS ─── */}
@@ -460,256 +437,6 @@ export default function Home() {
           </motion.div>
         </motion.section>
 
-        {/* ─── CERTIFICATIONS ─── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="border-b border-border py-16 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16"
-        >
-          <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-            03 / Certifications
-          </motion.h2>
-          <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              {
-                name: "Google Analytics 4",
-                issuer: "Google",
-                desc: "Certified in GA4 measurement, event tracking, reporting and audience configuration.",
-                badge: "GA4",
-              },
-              {
-                name: "Google Business Profile",
-                issuer: "Google",
-                desc: "Certified in managing and optimising Google Business Profiles for local search visibility.",
-                badge: "GBP",
-              },
-              {
-                name: "Semrush Certification",
-                issuer: "Semrush",
-                desc: "Certified in using Semrush for SEO research, analysis and performance optimisation.",
-                badge: "SEO",
-              },
-              {
-                name: "HTML, CSS and JavaScript",
-                issuer: "IBM",
-                desc: "Certified in the core web technologies used to build responsive, interactive websites.",
-                badge: "WEB",
-              },
-            ].map((cert) => (
-              <motion.div
-                key={cert.name}
-                variants={fadeUp}
-                className="group relative border border-border bg-card p-6 hover:border-primary transition-colors overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="w-10 h-10 rounded border border-primary/30 bg-primary/5 flex items-center justify-center shrink-0">
-                    <span className="font-mono text-[10px] font-medium text-primary leading-tight text-center">{cert.badge}</span>
-                  </div>
-                  <span className="font-mono text-xs text-primary border border-primary/30 bg-primary/5 px-2 py-0.5 self-start">Certified</span>
-                </div>
-                <h3 className="font-medium mb-1">{cert.name}</h3>
-                <p className="font-mono text-xs text-muted-foreground mb-3">{cert.issuer}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">{cert.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        {/* 4 PILLAR FRAMEWORK */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="border-b border-border py-16"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
-            <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-              04 / Framework
-            </motion.h2>
-            <div>
-              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-3">
-                How I Drive Organic Growth
-              </motion.h2>
-              <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed max-w-xl">
-                A four pillar system built for measurable, compounding results from search infrastructure to revenue attribution.
-              </motion.p>
-            </div>
-          </div>
-
-          <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {PILLARS.map((pillar) => (
-              <motion.div
-                key={pillar.number}
-                variants={fadeUp}
-                className="group relative border border-border bg-card p-8 hover:border-primary transition-colors overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-9 h-9 border border-primary/30 bg-primary/5 flex items-center justify-center shrink-0 text-primary">
-                    {pillar.icon}
-                  </div>
-                  <span className="font-mono text-xs text-muted-foreground self-center">{pillar.number}</span>
-                </div>
-                <h3 className="font-medium text-lg mb-3">{pillar.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{pillar.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        {/* ─── INDUSTRIES ─── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="border-b border-border py-16"
-        >
-          <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-12">
-            05 / Industries
-          </motion.h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
-            <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed lg:pt-1">
-              Delivered SEO across 14 distinct verticals, including regulated financial services, telecoms, retail, and beyond.
-            </motion.p>
-            <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {[
-                { name: "Finance", desc: "Regulatory aware SEO for financial services clients" },
-                { name: "Tertiary Education", desc: "Lead driven organic strategies for universities and colleges" },
-                { name: "Humanitarian / NPO", desc: "Purpose led SEO for NGO and nonprofit organisations" },
-                { name: "Courier & Logistics", desc: "Local and national visibility for courier brands" },
-                { name: "Hospitality", desc: "Discovery and booking focused SEO for hospitality groups" },
-                { name: "Automotive", desc: "High competition SEO in the automotive sector" },
-                { name: "Telecommunications", desc: "Enterprise level SEO for a major telecoms group" },
-                { name: "Industrial Machinery", desc: "B2B SEO for industrial and manufacturing equipment brands" },
-                { name: "Medical", desc: "Trust first SEO strategies for healthcare and medical providers" },
-                { name: "Entertainment", desc: "Audience growth SEO for entertainment and media brands" },
-                { name: "Retail", desc: "In store and online visibility for retail brands" },
-                { name: "Ecommerce", desc: "Product and category SEO driving conversions at scale" },
-                { name: "Technology", desc: "SaaS and tech product SEO with a focus on authority building" },
-              ].map((industry) => (
-                <motion.div
-                  key={industry.name}
-                  variants={fadeUp}
-                  title={industry.desc}
-                  className="group relative p-4 bg-card border border-border hover:border-primary transition-colors cursor-default"
-                >
-                  <div className="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-                  <span className="text-sm font-medium block leading-tight">{industry.name}</span>
-                  <span className="text-xs text-muted-foreground font-mono mt-1.5 block leading-snug opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute inset-x-4 top-10 bottom-4 overflow-hidden">{industry.desc}</span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Client count callout */}
-          <motion.div
-            variants={fadeUp}
-            className="border border-border bg-card p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4"
-          >
-            <span className="text-5xl font-medium text-primary tabular-nums shrink-0">15+</span>
-            <div>
-              <p className="font-medium">Clients worked with</p>
-              <p className="text-sm text-muted-foreground font-mono mt-0.5">Across agency led client work for growing brands and established organisations.</p>
-            </div>
-          </motion.div>
-        </motion.section>
-
-        {/* ─── CLIENTS ─── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="border-b border-border py-16"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
-            <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-              06 / Clients
-            </motion.h2>
-            <div>
-              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-3">
-                Examples of clients I've worked with:
-              </motion.h2>
-              <motion.p variants={fadeUp} className="text-sm text-muted-foreground font-mono">
-                A sample of client work from agency led SEO projects.
-              </motion.p>
-            </div>
-          </div>
-
-          <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-px bg-border border border-border">
-            {CLIENT_LOGOS.map((client) => (
-              <motion.div
-                key={client.name}
-                variants={fadeUp}
-                className="bg-card flex items-center justify-center px-6 py-8 min-h-[120px] group hover:bg-primary/5 transition-colors"
-              >
-                <img
-                  src={client.src}
-                  alt={`${client.name} logo`}
-                  title={client.name}
-                  className="max-h-14 w-full max-w-[180px] object-contain opacity-80 transition-opacity group-hover:opacity-100"
-                  loading="lazy"
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
-
-        {/* ─── PROJECT ─── */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="border-b border-border py-16"
-        >
-          <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-12">
-            07 / Project
-          </motion.h2>
-
-          <Link href="/projects/commuteza">
-          <motion.div
-            variants={fadeUp}
-            className="group block relative overflow-hidden border border-border hover:border-primary transition-all duration-500 bg-card cursor-pointer"
-            data-testid="link-commuteza"
-          >
-            <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/[0.02] transition-colors duration-500" />
-
-            <div className="relative p-8 md:p-12 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-start">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <h3 className="text-2xl md:text-3xl font-medium group-hover:text-primary transition-colors">CommuteZA</h3>
-                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                </div>
-                <p className="font-mono text-sm text-muted-foreground mb-6">Routing Web App for South African Commuters · Jan 2026 to Present</p>
-                <p className="text-muted-foreground leading-relaxed max-w-2xl mb-8">
-                  Self initiated project built to deepen SEO and systems understanding from the ground up. Implements a headless CMS architecture to manage metadata, structured data, redirect logic and URL structuring with full control over rendering behaviour. Currently working on the redirect logic in the CMS and looking to add pricing info.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {["Headless CMS", "Server side Rendering", "Structured Data", "Technical SEO", "Redirect Logic"].map((t) => (
-                    <span key={t} className="text-xs font-mono px-2.5 py-1 bg-background border border-border text-muted-foreground">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="md:text-right">
-                <span className="font-mono text-xs text-primary border border-primary/30 bg-primary/5 px-3 py-1.5 inline-block">
-                  View project →
-                </span>
-              </div>
-            </div>
-          </motion.div>
-          </Link>
-        </motion.section>
-
         {/* ─── CASE STUDIES ─── */}
         <motion.section
           initial="hidden"
@@ -720,7 +447,7 @@ export default function Home() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16">
             <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-              08 / Case Studies
+              03 / Case Studies
             </motion.h2>
             <div>
               <div>
@@ -728,7 +455,7 @@ export default function Home() {
                   Ideas are useful.<br /><span className="text-primary">Working systems are better.</span>
                 </motion.h2>
                 <motion.p variants={fadeUp} className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                  These are the projects where I test the marketing-engineer mindset: connect search, data, automation, AI, and implementation, then make the result tangible enough to inspect, measure, and improve.
+                  I used commuter search data to design a product, automated monthly reporting and tested a shared AI workflow for SEO specialists.
                 </motion.p>
               </div>
             </div>
@@ -736,7 +463,7 @@ export default function Home() {
 
           <motion.div variants={stagger} className="mt-14 grid grid-cols-1 gap-px border border-border bg-border lg:grid-cols-3">
             {FEATURED_CASE_STUDIES.map((study) => (
-              <Link key={study.number} href={study.href}>
+              <Link key={study.number} href={study.href} data-testid={study.href === "/projects/commuteza" ? "link-commuteza" : undefined}>
                 <motion.article
                   variants={fadeUp}
                   className="group flex min-h-[470px] h-full flex-col bg-card p-7 transition-colors hover:bg-primary/[0.05] md:p-9"
@@ -749,6 +476,7 @@ export default function Home() {
                   <p className="mt-5 text-base leading-relaxed text-muted-foreground">{study.description}</p>
                   <div className="mt-8 border-l-2 border-primary pl-4 text-sm leading-relaxed text-foreground/80">
                     {study.outcome}
+                    {study.href === credential.project && <span className="mt-3 block text-xs text-primary">Profound Marketing Engineering Assessment Project</span>}
                   </div>
                   <div className="mt-auto flex flex-wrap gap-2 pt-10">
                     {study.tags.map((tag) => (
@@ -773,7 +501,23 @@ export default function Home() {
           </motion.div>
         </motion.section>
 
-        {/* ─── PRODUCT SYSTEMS ─── */}
+        {/* ─── CERTIFICATIONS ─── */}
+        <motion.section
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
+          className="border-b border-border py-16 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16"
+        >
+          <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
+            04 / Certifications
+          </motion.h2>
+          <motion.div variants={fadeUp} className="min-w-0">
+            <Certifications />
+          </motion.div>
+        </motion.section>
+
+        {/* 5 PILLAR FRAMEWORK */}
         <motion.section
           initial="hidden"
           whileInView="visible"
@@ -783,37 +527,41 @@ export default function Home() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
             <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-              09 / Product Systems
+              05 / Framework
             </motion.h2>
             <div>
-              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-4 max-w-2xl">
-                Builder Mindset Across Search, Analytics, and Product
+              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-3">
+                How I Drive Organic Search Growth
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed max-w-2xl">
-                Beyond client and agency work, I use digital products and measurement projects to explore how technical SEO decisions shape discoverability, user journeys, and reporting clarity.
+              <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed max-w-xl">
+                Five interconnected pillars connect search strategy and technical implementation to measurable business outcomes.
               </motion.p>
             </div>
           </div>
 
-          <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
-            {PRODUCT_SYSTEMS.map((role) => (
+          <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px border border-border bg-border">
+            {PILLARS.map((pillar) => (
               <motion.div
-                key={role.label}
+                key={pillar.number}
                 variants={fadeUp}
-                className="group relative bg-card p-6 md:p-7 hover:bg-primary/5 transition-colors overflow-hidden"
+                className="sm:max-lg:last:col-span-2 group relative bg-card p-6 lg:px-4 xl:px-5 lg:grid lg:row-span-3 lg:grid-rows-subgrid lg:gap-0"
               >
                 <div className="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-primary">{role.label}</span>
-                <h3 className="mt-4 font-medium text-base leading-snug">{role.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{role.detail}</p>
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="w-9 h-9 border border-primary/30 bg-primary/5 flex items-center justify-center shrink-0 text-primary">
+                    {pillar.icon}
+                  </div>
+                  <span className="font-mono text-xs text-muted-foreground self-center">{pillar.number}</span>
+                </div>
+                <h3 className="font-medium text-lg lg:text-base mb-3">{pillar.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{pillar.desc}</p>
               </motion.div>
             ))}
           </motion.div>
         </motion.section>
 
-        {/* AREAS OF EXPERTISE */}
+        {/* ─── CLIENTS ─── */}
         <motion.section
-          id="areas-of-expertise"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
@@ -822,35 +570,34 @@ export default function Home() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
             <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-              10 / Areas of Expertise
+              06 / Clients & Industries
             </motion.h2>
             <div>
-              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-4 max-w-2xl">
-                Core Disciplines Across SEO, Analytics, and Organic Growth
+              <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-3">
+                SEO work across 14+ industries
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed max-w-2xl">
-                The site is organised around the areas I continue to build depth in: technical SEO, GTM, GA4, organic measurement, AI visibility, reporting, and product-led search systems.
+              <motion.p variants={fadeUp} className="text-sm text-muted-foreground font-mono">
+                Through agency work, I’ve supported 15+ clients across industries including finance, telecommunications, education, retail and healthcare.
               </motion.p>
             </div>
           </div>
 
-          <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
-            {WORK_WITH_ME.map((item) => (
-              <motion.div key={item.title} variants={fadeUp} className="flex h-full flex-col bg-card p-6 md:p-8">
-                <h3 className="text-lg font-medium mb-4">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                <div className="mt-auto pt-6 font-mono text-xs uppercase tracking-widest text-primary">{item.bestFor}</div>
+          <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-px bg-border border border-border">
+            {CLIENT_LOGOS.map((client) => (
+              <motion.div
+                key={client.name}
+                variants={fadeUp}
+                className="bg-card flex items-center justify-center px-6 py-8 min-h-[120px] group hover:bg-primary/5 transition-colors"
+              >
+                <img
+                  src={client.src}
+                  alt={`${client.name} logo`}
+                  title={client.name}
+                  className="max-h-14 w-full max-w-[180px] object-contain opacity-80 transition-opacity group-hover:opacity-100"
+                  loading="lazy"
+                />
               </motion.div>
             ))}
-          </motion.div>
-
-          <motion.div variants={fadeUp} className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link
-              href="/areas-of-expertise"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-border text-sm font-mono text-muted-foreground hover:border-primary hover:text-primary transition-colors"
-            >
-              Explore Areas of Expertise <ArrowUpRight className="w-4 h-4" />
-            </Link>
           </motion.div>
         </motion.section>
 
@@ -864,7 +611,7 @@ export default function Home() {
         >
           <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-[200px_1fr] lg:gap-16">
             <motion.h2 variants={fadeUp} className="pt-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              11 / Writing
+              07 / Writing
             </motion.h2>
             <div>
               <motion.h2 variants={fadeUp} className="mb-4 max-w-2xl text-2xl font-medium leading-tight md:text-3xl">
@@ -917,7 +664,7 @@ export default function Home() {
           className="border-b border-border py-16"
         >
           <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-12">
-            11 / Tooling & Stack
+            08 / Tooling & Stack
           </motion.h2>
           <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-6 max-w-2xl">
             Tools and Platforms Behind the Work
@@ -966,13 +713,13 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 items-center">
             <div>
               <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
-                12 / Contact
+                09 / Contact
               </motion.h2>
               <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
                 Let’s Connect Around Search,<br />Analytics, and Digital Products.
               </motion.h2>
               <motion.p variants={fadeUp} className="text-muted-foreground">
-                Use the form for networking, collaborations, industry discussions, product conversations, or thoughtful conversations connected to SEO, analytics, GTM, GA4, organic growth, and CommuteZA.
+                Use the form for networking, collaborations, industry discussions, product conversations, or thoughtful conversations connected to SEO, analytics, GTM, GA4, organic search growth, and CommuteZA.
               </motion.p>
             </div>
 

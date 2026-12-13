@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { aboutFaqs as FAQS } from "@/data/faqs";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, Award, TrendingUp, Zap, Globe, BarChart3, CheckCircle2, CalendarDays } from "lucide-react";
@@ -59,7 +61,7 @@ const PILLARS_EXPANDED = [
   {
     number: "01",
     icon: <TrendingUp className="w-5 h-5" />,
-    title: "Organic Growth Strategy",
+    title: "Organic Search Growth Strategy",
     summary: "Intent mapping, content systems, YouTube integration, SERP optimisation, AI Overview structuring.",
     detail: [
       "Keyword and intent mapping aligned to business goals and conversion stages",
@@ -108,6 +110,20 @@ const PILLARS_EXPANDED = [
       "Monthly performance dashboards tracking impressions, clicks, conversions, and revenue",
     ],
   },
+  {
+    number: "05",
+    icon: <Zap className="w-5 h-5" />,
+    title: "Marketing Engineering & Automation",
+    summary: "Applying systems thinking, AI and automation to make marketing operations more consistent, effective and scalable.",
+    detail: [
+      "Identify and prioritise marketing problems before choosing tools.",
+      "Break complex processes into repeatable workflows.",
+      "Design reusable AI agents and structured instructions.",
+      "Automate repetitive reporting, research and optimisation tasks.",
+      "Keep specialists responsible for review, quality assurance and final decisions.",
+      "Measure workflow performance and refine each step.",
+    ],
+  },
 ];
 
 const CLIENT_LOGOS = [
@@ -143,8 +159,14 @@ const PROFILE_FOCUS = [
   },
   {
     label: "Growth",
-    title: "Organic Growth Thinking",
+    title: "Organic Search Growth Strategy",
     detail: "Connecting search visibility, user intent, technical execution, content systems, and business outcomes.",
+  },
+  {
+    label: "Engineering",
+    title: "Marketing Engineering & AI Systems",
+    detail: "Problem identification, systems thinking, AI-powered agents, workflow automation and scalable marketing operations.",
+    href: "/areas-of-expertise#marketing-engineering",
   },
 ];
 
@@ -175,29 +197,6 @@ const MARKETING_ENGINEER_CASE_STUDIES = [
     href: "/projects/seo-optimization-agent",
     cta: "Explore the optimisation agent",
     icon: <TrendingUp className="size-5 text-primary" aria-hidden="true" />,
-  },
-];
-
-const FAQS = [
-  {
-    question: "How much SEO experience do you have?",
-    answer:
-      "I have 3.5+ years of SEO experience across agency environments, with work spanning technical audits, on-page optimisation, structured data, CMS implementation, analytics, and organic performance reporting.",
-  },
-  {
-    question: "What areas of SEO do you focus on?",
-    answer:
-      "My focus is technical SEO, organic growth strategy, analytics, GTM, GA4, structured data, CMS implementation, reporting, and product-led search systems.",
-  },
-  {
-    question: "What is CommuteZA?",
-    answer:
-      "CommuteZA is a digital product I am building to explore SEO architecture, metadata systems, structured data, redirect logic, local search behaviour, and analytics in a controlled environment.",
-  },
-  {
-    question: "What makes your background useful to teams and collaborators?",
-    answer:
-      "Agency work has exposed me to multiple industries, CMS platforms, stakeholder needs, and implementation constraints. That experience helps me connect audits, reporting, content recommendations, developer collaboration, and measurable business impact.",
   },
 ];
 
@@ -239,10 +238,10 @@ export default function About() {
                 <span className="text-primary">Morgan Mngadi.</span>
               </motion.h1>
               <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-8">
-                I specialise in organic growth systems, combining technical SEO, search strategy, local authority optimisation, and revenue attribution to drive measurable business outcomes.
+                I specialise in organic search growth, combining search strategy, marketing analytics and marketing engineering to build scalable systems that drive measurable business outcomes.
               </motion.p>
               <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
-                {["Technical SEO", "Search Strategy", "GA4 & GTM", "Local Authority"].map((item) => (
+                {["Technical SEO", "Search Strategy", "GA4 & GTM", "Local Authority", "Marketing Engineering"].map((item) => (
                   <span key={item} className="border border-border bg-background/70 px-3 py-2 font-mono text-xs uppercase tracking-widest text-muted-foreground backdrop-blur">
                     {item}
                   </span>
@@ -371,14 +370,14 @@ export default function About() {
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[200px_1fr] lg:gap-16">
             <motion.h2 variants={fadeUp} className="pt-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              03 / Marketing Engineer
+              02 / Marketing Engineering
             </motion.h2>
             <div>
               <motion.h3 variants={fadeUp} className="max-w-4xl text-4xl font-medium leading-[0.95] tracking-tight md:text-6xl">
                 Building the systems behind better marketing.
               </motion.h3>
               <motion.p variants={fadeUp} className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-                I’m increasingly interested in the marketing engineer role: combining search expertise with analytics, automation, AI, and implementation to make marketing work more useful, measurable, and scalable.
+                Marketing engineering brings together strategy, analytics, automation, AI and technical implementation. I identify where work slows down, break the process into manageable steps and design repeatable workflows. My <a className="text-primary underline underline-offset-4" href="/#marketing-engineering-credential">Marketing Engineering certification from Profound University</a> supports this approach. The projects below show how I apply it in reporting and SEO.
               </motion.p>
             </div>
           </div>
@@ -412,7 +411,7 @@ export default function About() {
           className="border-b border-border py-20 md:py-28 lg:py-36"
         >
           <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            04 / Proof of Work
+            03 / Proof of Work
           </motion.h2>
 
           <div className="py-16 md:py-24 lg:py-28">
@@ -448,45 +447,45 @@ export default function About() {
           </div>
 
           <motion.div variants={stagger} className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
-            <motion.article variants={fadeUp} className="flex min-h-[360px] flex-col bg-card p-7 md:p-10">
-              <div className="mb-12 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                <span>Featured Proof 01</span>
-                <BarChart3 className="size-5 text-primary" aria-hidden="true" />
-              </div>
-              <h3 className="text-2xl font-medium tracking-tight md:text-3xl">Looker Studio Reporting</h3>
-              <p className="mt-4 text-lg font-medium text-primary">Turning data into decisions.</p>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                I built a reporting system designed to reduce repetitive manual work and shift more time toward what actually matters: understanding performance, communicating the “so what,” and connecting search activity to business outcomes.
-              </p>
-              <Link
-                href="/blog/looker-studio-dashboards-for-reporting"
-                className="mt-auto inline-flex self-start items-center gap-2 pt-10 font-mono text-xs uppercase tracking-widest text-primary hover:underline"
-              >
-                Explore the reporting article →
-              </Link>
-            </motion.article>
+            <Link href="/blog/looker-studio-dashboards-for-reporting" aria-label="Looker Studio Reporting" className="group block h-full cursor-target focus-visible:outline-2 focus-visible:outline-primary">
+              <motion.article variants={fadeUp} className="relative flex h-full min-h-[360px] flex-col overflow-hidden bg-card p-7 transition-colors group-hover:bg-primary/[0.06] group-focus-visible:bg-primary/[0.06] md:p-10">
+                <div className="absolute left-0 top-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
+                <div className="mb-12 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  <span>Featured Proof 01</span>
+                  <BarChart3 className="size-5 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+                </div>
+                <h3 className="text-2xl font-medium tracking-tight transition-colors group-hover:text-primary group-focus-visible:text-primary md:text-3xl">Looker Studio Reporting</h3>
+                <p className="mt-4 text-lg font-medium text-primary">Turning data into decisions.</p>
+                <p className="mt-5 leading-relaxed text-muted-foreground">
+                  I built a reporting system designed to reduce repetitive manual work and shift more time toward what actually matters: understanding performance, communicating the “so what,” and connecting search activity to business outcomes.
+                </p>
+                <span className="mt-auto inline-flex self-start items-center gap-2 pt-10 font-mono text-xs uppercase tracking-widest text-primary">
+                  Explore the reporting article <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </motion.article>
+            </Link>
 
-            <motion.article variants={fadeUp} className="group flex min-h-[360px] flex-col bg-card p-7 transition-colors hover:bg-primary/[0.03] md:p-10">
-              <div className="mb-12 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                <span>Featured Proof 02</span>
-                <Globe className="size-5 text-primary" aria-hidden="true" />
-              </div>
-              <h3 className="text-2xl font-medium tracking-tight md:text-3xl">CommuteZA</h3>
-              <p className="mt-4 text-lg font-medium text-primary">Turning search demand into a product.</p>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                I identified a problem I experienced personally, validated the demand through search data, and built a live multimodal transport platform around it. CommuteZA has become my sandbox for combining SEO strategy, analytics, development and product thinking with real users.
-              </p>
-              <Link
-                href="/projects/commuteza"
-                className="mt-auto inline-flex self-start items-center gap-2 pt-10 font-mono text-xs uppercase tracking-widest text-primary hover:underline"
-              >
-                Explore the CommuteZA case study <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
-            </motion.article>
+            <Link href="/projects/commuteza" aria-label="CommuteZA" className="group block h-full cursor-target focus-visible:outline-2 focus-visible:outline-primary">
+              <motion.article variants={fadeUp} className="relative flex h-full min-h-[360px] flex-col overflow-hidden bg-card p-7 transition-colors group-hover:bg-primary/[0.06] group-focus-visible:bg-primary/[0.06] md:p-10">
+                <div className="absolute left-0 top-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
+                <div className="mb-12 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  <span>Featured Proof 02</span>
+                  <Globe className="size-5 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+                </div>
+                <h3 className="text-2xl font-medium tracking-tight transition-colors group-hover:text-primary group-focus-visible:text-primary md:text-3xl">CommuteZA</h3>
+                <p className="mt-4 text-lg font-medium text-primary">Turning search demand into a product.</p>
+                <p className="mt-5 leading-relaxed text-muted-foreground">
+                  I identified a problem I experienced personally, validated the demand through search data, and built a live multimodal transport platform around it. CommuteZA has become my sandbox for combining SEO strategy, analytics, development and product thinking with real users.
+                </p>
+                <span className="mt-auto inline-flex self-start items-center gap-2 pt-10 font-mono text-xs uppercase tracking-widest text-primary">
+                  Explore the CommuteZA case study <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </motion.article>
+            </Link>
           </motion.div>
         </motion.section>
 
-        {/* ─── 4-PILLAR EXPANDED ─── */}
+        {/* ─── 5-PILLAR EXPANDED ─── */}
         <motion.section
           initial="hidden"
           whileInView="visible"
@@ -496,14 +495,14 @@ export default function About() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16 mb-12">
             <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-              03 / Methodology
+              04 / Methodology
             </motion.h2>
             <div>
               <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-3">
-                How I Drive Organic Growth
+                How I Drive Organic Search Growth
               </motion.h2>
               <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed max-w-xl">
-                A structured four pillar system where each discipline reinforces the others to build compounding organic results.
+                Five interconnected pillars guide how I plan, implement and measure organic search growth.
               </motion.p>
             </div>
           </div>
@@ -535,6 +534,20 @@ export default function About() {
                     ))}
                   </ul>
                 </div>
+                {pillar.number === "05" && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {[
+                      { href: "/projects/seo-optimization-agent", label: "SEO optimisation agent" },
+                      { href: "/projects/reporting-automation", label: "Reporting automation workflow" },
+                    ].map(({ href, label }) => (
+                      <Button key={href} asChild variant="outline" className="min-h-11 w-full sm:w-auto justify-between whitespace-normal rounded-none border-primary/60 px-3 text-primary hover:bg-primary/10">
+                        <Link href={href}>
+                          {label} <ArrowUpRight aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </motion.div>
@@ -549,7 +562,7 @@ export default function About() {
           className="border-b border-border py-16 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16"
         >
           <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-            04 / Clients
+            05 / Clients
           </motion.h2>
           <div>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-4 max-w-2xl">
@@ -587,26 +600,33 @@ export default function About() {
           className="border-b border-border py-16 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16"
         >
           <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-            05 / Focus
+            06 / Focus
           </motion.h2>
           <div>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-medium leading-tight mb-4">
               Professional Focus
             </motion.h2>
             <motion.p variants={fadeUp} className="text-muted-foreground text-sm leading-relaxed max-w-xl mb-10">
-              A snapshot of the areas that define my work across SEO, analytics, product thinking, and organic growth.
+              My work in organic search growth combines technical SEO, marketing analytics, product thinking and marketing engineering.
             </motion.p>
-            <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl">
+            <motion.div variants={stagger} className="grid grid-cols-1 gap-px border border-border bg-border">
               {PROFILE_FOCUS.map((item) => (
                 <motion.div
                   key={item.title}
                   variants={fadeUp}
-                  className="group relative border border-border bg-card p-5 hover:border-primary transition-colors overflow-hidden"
+                  className="relative grid items-center gap-2 bg-card p-5 sm:grid-cols-[2fr_3fr] sm:gap-6 sm:p-6"
                 >
-                  <div className="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-primary">{item.label}</span>
-                  <h3 className="mt-3 font-medium text-base">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-primary">{item.label}</span>
+                    <h3 className="mt-2 font-medium text-base">
+                      {item.href ? (
+                        <a href={item.href} className="after:absolute after:inset-0 hover:text-primary focus-visible:text-primary focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary">
+                          {item.title} <ArrowUpRight className="inline size-4 text-primary" aria-hidden="true" />
+                        </a>
+                      ) : item.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -614,7 +634,7 @@ export default function About() {
         </motion.section>
 
         {/* ─── FAQ ─── */}
-        <motion.section
+        <motion.section id="faq"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
@@ -622,13 +642,27 @@ export default function About() {
           className="border-b border-border py-16 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-16"
         >
           <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-1">
-            06 / FAQ
+            07 / FAQ
           </motion.h2>
           <motion.div variants={stagger} className="flex flex-col divide-y divide-border border border-border">
             {FAQS.map((faq) => (
               <motion.section key={faq.question} variants={fadeUp} className="bg-card p-6">
                 <h3 className="font-medium mb-3">{faq.question}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+                {faq.credential && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {[
+                      { href: "/projects/seo-optimization-agent", label: "Explore the SEO agent pilot" },
+                      { href: "/#marketing-engineering-credential", label: "View credential and verification details" },
+                    ].map(({ href, label }) => (
+                      <Button key={href} asChild variant="outline" className="min-h-11 w-full sm:w-auto justify-between whitespace-normal rounded-none border-primary/60 px-3 text-primary hover:bg-primary/10">
+                        <a href={href}>
+                          {label} <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      </Button>
+                    ))}
+                  </div>
+                )}
               </motion.section>
             ))}
           </motion.div>
@@ -646,13 +680,13 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 items-center">
             <div>
               <motion.h2 variants={fadeUp} className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
-                07 / Contact
+                08 / Contact
               </motion.h2>
               <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
                 Let’s Connect Around Search,<br />Analytics, and Product Thinking.
               </motion.h2>
               <motion.p variants={fadeUp} className="text-muted-foreground">
-                I’m always interested in thoughtful conversations around SEO, technical implementation, analytics, GTM, GA4, organic growth, and digital products.
+                I’m always interested in thoughtful conversations around SEO, technical implementation, analytics, GTM, GA4, organic search growth, and digital products.
               </motion.p>
             </div>
             <motion.div variants={stagger} className="flex flex-col sm:flex-row lg:flex-col gap-3">
