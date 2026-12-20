@@ -72,10 +72,14 @@ export function AnimatedMetric({
     : String(displayValue);
 
   return (
-    <span ref={elementRef} className={className} aria-label={value}>
-      {prefix}
-      {formattedValue}
-      {suffix}
+    <span ref={elementRef} className={className}>
+      {/* Keep the canonical value as real HTML text for crawlers and assistive technology. */}
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true">
+        {prefix}
+        {formattedValue}
+        {suffix}
+      </span>
     </span>
   );
 }
