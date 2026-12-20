@@ -22,7 +22,9 @@ export function AnimatedMetric({
   const prefix = match ? value.slice(0, match.index) : "";
   const suffix = match ? value.slice((match.index ?? 0) + match[1].length) : value;
   const usesGrouping = match?.[1].includes(",") ?? false;
-  const [displayValue, setDisplayValue] = useState(prefersReducedMotion ? target : 0);
+  // Keep the final value in the initial HTML. This makes the metric truthful to
+  // crawlers and no-JS renderers; the count-up remains a client-side effect.
+  const [displayValue, setDisplayValue] = useState(target);
 
   useEffect(() => {
     const element = elementRef.current;
@@ -31,6 +33,9 @@ export function AnimatedMetric({
       return;
     }
 
+    // Start the visual count-up after the initial paint so the server-rendered
+    // value is available before any animation can be observed or indexed.
+    setDisplayValue(0);
     let animationFrame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
